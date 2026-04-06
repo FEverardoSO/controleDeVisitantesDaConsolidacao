@@ -1,0 +1,117 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1>🏰 Sistema de Visitantes</h1>
+    <p class="subtitle">Bem-vindo à Igreja</p>
+
+    <!-- Login Form -->
+    <div *ngIf="!showRegisterForm" class="form-section">
+      <h2>Entrar</h2>
+
+      <div *ngIf="loginError" class="error-message">
+        {{ loginError }}
+      </div>
+
+      <form (ngSubmit)="login()">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha:</label>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Sua senha"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+
+      <div class="divider">OU</div>
+
+      <button type="button" (click)="toggleRegisterForm()" class="btn btn-secondary">
+        Criar Nova Conta
+      </button>
+    </div>
+
+    <!-- Register Form -->
+    <div *ngIf="showRegisterForm" class="form-section">
+      <h2>Registrar Nova Conta</h2>
+
+      <div *ngIf="registerError" class="error-message">
+        {{ registerError }}
+      </div>
+
+      <div *ngIf="registerSuccess" class="success-message">
+        {{ registerSuccess }}
+      </div>
+
+      <form (ngSubmit)="register()">
+        <div class="form-group">
+          <label for="register-name">Nome Completo:</label>
+          <input
+            type="text"
+            id="register-name"
+            [(ngModel)]="registerName"
+            name="registerName"
+            placeholder="Seu nome"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">Email:</label>
+          <input
+            type="email"
+            id="register-email"
+            [(ngModel)]="registerEmail"
+            name="registerEmail"
+            placeholder="seu@email.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Senha (mín. 6 caracteres):</label>
+          <input
+            type="password"
+            id="register-password"
+            [(ngModel)]="registerPassword"
+            name="registerPassword"
+            placeholder="Sua senha"
+            required
+          />
+        </div>
+
+        <div class="form-group checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [(ngModel)]="isAdminRegister"
+              name="isAdminRegister"
+            />
+            <span>Registrar como Administrador</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar</button>
+      </form>
+
+      <button type="button" (click)="toggleRegisterForm()" class="btn btn-secondary">
+        Voltar
+      </button>
+    </div>
+  </div>
+</div>

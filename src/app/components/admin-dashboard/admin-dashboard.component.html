@@ -1,0 +1,142 @@
+<div class="admin-container">
+  <div class="header">
+    <h1>📊 Dashboard de Visitantes</h1>
+    <button class="btn-logout" (click)="logout()">Sair</button>
+  </div>
+
+  <!-- Statistics Section -->
+  <div class="statistics-grid">
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-content">
+        <div class="stat-number">{{ statistics.totalVisitors }}</div>
+        <div class="stat-label">Total de Visitantes</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🔗</div>
+      <div class="stat-content">
+        <div class="stat-number">{{ statistics.totalCellParticipants }}</div>
+        <div class="stat-label">Participam de Célula</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🙏</div>
+      <div class="stat-content">
+        <div class="stat-number">{{ statistics.totalWithPrayerRequest }}</div>
+        <div class="stat-label">Com Pedido de Oração</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-content">
+        <div class="stat-number">{{ statistics.lastVisitorDate || '-' }}</div>
+        <div class="stat-label">Último Cadastro</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls Section -->
+  <div class="controls">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="🔍 Buscar por nome, telefone ou endereço..."
+        (input)="onSearch($event.target.value)"
+      />
+    </div>
+
+    <div class="sort-controls">
+      <label for="sort">Ordenar por:</label>
+      <select id="sort" (change)="onSortChange($any($event).target.value)">
+        <option value="date">Data (Mais recente)</option>
+        <option value="name">Nome (A-Z)</option>
+        <option value="phone">Telefone</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Export Section -->
+  <div class="export-section">
+    <div class="export-label">📤 Exportar dados:</div>
+    <div class="export-buttons">
+      <button class="btn btn-export btn-pdf" (click)="exportTPDF()" title="Exportar como PDF">
+        📄 PDF
+      </button>
+      <button class="btn btn-export btn-csv" (click)="exportToCSV()" title="Exportar como CSV">
+        📋 CSV
+      </button>
+      <button class="btn btn-export btn-txt" (click)="exportToText()" title="Exportar como TXT">
+        📝 TXT
+      </button>
+      <button class="btn btn-export btn-img" (click)="exportToImage()" title="Exportar como Imagem">
+        🖼️ Imagem
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-container">
+    <div class="table-responsive">
+      <table class="visitors-table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Endereço</th>
+            <th>Data Nasc.</th>
+            <th>Célula</th>
+            <th>Oração</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let visitor of filteredVisitors">
+            <td class="cell-name">
+              <strong>{{ visitor.fullName }}</strong>
+              <small>{{ visitor.referredBy }}</small>
+            </td>
+            <td class="cell-phone">
+              <a [href]="'tel:' + visitor.phoneNumber">{{ visitor.phoneNumber }}</a>
+            </td>
+            <td class="cell-address">{{ visitor.address }}</td>
+            <td class="cell-date">
+              {{ visitor.dateOfBirth || '-' }}
+              <br />
+              <small *ngIf="visitor.dateOfBirth">({{ getAge(visitor.dateOfBirth) }} anos)</small>
+            </td>
+            <td class="cell-center">
+              <span [class.badge-yes]="visitor.participatesCellGroup" [class.badge-no]="!visitor.participatesCellGroup">
+                {{ visitor.participatesCellGroup ? '✓' : '✗' }}
+              </span>
+              <small *ngIf="visitor.cellLeaderName">{{ visitor.cellLeaderName }}</small>
+            </td>
+            <td class="cell-prayer">
+              <span *ngIf="visitor.prayerRequest" class="prayer-icon" title="{{ visitor.prayerRequest }}">
+                🙏
+              </span>
+              <span *ngIf="!visitor.prayerRequest">-</span>
+            </td>
+            <td class="cell-actions">
+              <button class="btn-delete" (click)="deleteVisitor(visitor.id)" title="Deletar">
+                🗑️
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredVisitors.length === 0" class="empty-row">
+            <td colspan="7" class="cell-center">
+              Nenhum visitante encontrado
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Total: {{ filteredVisitors.length }} visitante(s)</p>
+  </div>
+</div>

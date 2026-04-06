@@ -1,0 +1,150 @@
+<div class="visitor-form-container">
+  <div class="header">
+    <h1>📋 Cadastro de Visitantes</h1>
+    <button class="btn-logout" (click)="logout()">Sair</button>
+  </div>
+
+  <div class="form-wrapper">
+    <div *ngIf="successMessage" class="success-message">
+      ✓ {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      ✗ {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="saveVisitor()" #visitorForm="ngForm">
+      <!-- 1. Convidado por -->
+      <div class="form-group">
+        <label for="referredBy">1. Convidado por? *</label>
+        <input
+          type="text"
+          id="referredBy"
+          [(ngModel)]="visitor.referredBy"
+          name="referredBy"
+          placeholder="Nome de quem o convidou"
+          required
+        />
+      </div>
+
+      <!-- 2. Participa de célula -->
+      <div class="form-group">
+        <label>2. Participa de uma célula?</label>
+        <div class="radio-group">
+          <label>
+            <input
+              type="radio"
+              [value]="false"
+              [(ngModel)]="visitor.participatesCellGroup"
+              name="participatesCellGroup"
+              (change)="onCellGroupChange()"
+            />
+            Não
+          </label>
+          <label>
+            <input
+              type="radio"
+              [value]="true"
+              [(ngModel)]="visitor.participatesCellGroup"
+              name="participatesCellGroup"
+              (change)="onCellGroupChange()"
+            />
+            Sim
+          </label>
+        </div>
+      </div>
+
+      <!-- 2a. Nome do Líder (condicional) -->
+      <div *ngIf="visitor.participatesCellGroup" class="form-group conditional">
+        <label for="cellLeaderName">Nome do Líder? *</label>
+        <input
+          type="text"
+          id="cellLeaderName"
+          [(ngModel)]="visitor.cellLeaderName"
+          name="cellLeaderName"
+          placeholder="Nome do líder da célula"
+        />
+      </div>
+
+      <!-- 3. Nome do visitante -->
+      <div class="form-group">
+        <label for="fullName">3. Nome do visitante? *</label>
+        <input
+          type="text"
+          id="fullName"
+          [(ngModel)]="visitor.fullName"
+          name="fullName"
+          placeholder="Nome completo"
+          required
+        />
+      </div>
+
+      <!-- 4. Número de telefone -->
+      <div class="form-group">
+        <label for="phoneNumber">4. Número do telefone? *</label>
+        <input
+          type="tel"
+          id="phoneNumber"
+          [(ngModel)]="visitor.phoneNumber"
+          name="phoneNumber"
+          placeholder="(00) 00000-0000"
+          required
+        />
+      </div>
+
+      <!-- 5. Endereço -->
+      <div class="form-group">
+        <label for="address">5. Endereço? *</label>
+        <input
+          type="text"
+          id="address"
+          [(ngModel)]="visitor.address"
+          name="address"
+          placeholder="Rua, número, cidade..."
+          required
+        />
+      </div>
+
+      <!-- 6. Data de nascimento -->
+      <div class="form-group">
+        <label for="dateOfBirth">6. Data de Nascimento?</label>
+        <input
+          type="date"
+          id="dateOfBirth"
+          [(ngModel)]="visitor.dateOfBirth"
+          name="dateOfBirth"
+        />
+      </div>
+
+      <!-- 7. Mora junto ou é casado -->
+      <div class="form-group">
+        <label for="maritalStatus">7. Mora junto ou é Casado?</label>
+        <select id="maritalStatus" [(ngModel)]="visitor.maritalStatus" name="maritalStatus">
+          <option value="Solteiro">Solteiro(a)</option>
+          <option value="Casado">Casado(a)</option>
+          <option value="Mora junto">Mora junto</option>
+          <option value="Viúvo">Viúvo(a)</option>
+          <option value="Divorciado">Divorciado(a)</option>
+        </select>
+      </div>
+
+      <!-- 8. Pedido de oração -->
+      <div class="form-group">
+        <label for="prayerRequest">8. Pedido de Oração?</label>
+        <textarea
+          id="prayerRequest"
+          [(ngModel)]="visitor.prayerRequest"
+          name="prayerRequest"
+          placeholder="Deixe seu pedido de oração aqui..."
+          rows="5"
+        ></textarea>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">💾 Salvar</button>
+        <button type="button" (click)="resetForm()" class="btn btn-secondary">🔄 Limpar</button>
+      </div>
+    </form>
+  </div>
+</div>
